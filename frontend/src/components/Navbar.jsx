@@ -5,12 +5,12 @@ import { CategoryIcon } from './ServiceIcons'
 import { businessLines, categoriesIn } from '../data/services'
 import { projects } from '../data/portfolio'
 
+// Desktop menu, after the Services dropdown.
 const links = [
-  { to: '/business-automation', label: 'Free audit', highlight: true },
+  { to: '/#how-it-works', label: 'How it works', hash: true },
   ...(projects.length > 0 ? [{ to: '/work', label: 'Our work' }] : []),
   { to: '/pricing', label: 'Pricing' },
   { to: '/about', label: 'About' },
-  { to: '/contact', label: 'Contact' },
 ]
 
 function Navbar() {
@@ -103,19 +103,17 @@ function Navbar() {
               </div>
             </div>
           </div>
-          {links.map(link => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              className={({ isActive }) => [isActive && 'nav-active', link.highlight && 'nav-highlight'].filter(Boolean).join(' ')}
-            >
-              {link.label}
-            </NavLink>
-          ))}
+          {links.map(link => (link.hash
+            ? <Link key={link.to} to={link.to}>{link.label}</Link>
+            : (
+              <NavLink key={link.to} to={link.to} className={({ isActive }) => (isActive ? 'nav-active' : '')}>
+                {link.label}
+              </NavLink>
+            )))}
         </div>
 
         <div className="nav-right">
-          <Link className="button button-primary nav-cta" to="/contact">Get a free quote</Link>
+          <Link className="button button-outline nav-cta" to="/contact">Get a quote</Link>
           <button
             type="button"
             className={`nav-toggle ${open ? 'is-open' : ''}`}
@@ -146,10 +144,12 @@ function Navbar() {
               ))}
             </div>
           ))}
-          {links.map(link => (
-            <NavLink key={link.to} to={link.to}>{link.label}</NavLink>
-          ))}
-          <Link className="button button-primary button-block" to="/contact">Get a free quote</Link>
+          {links.map(link => (link.hash
+            ? <Link key={link.to} to={link.to}>{link.label}</Link>
+            : <NavLink key={link.to} to={link.to}>{link.label}</NavLink>))}
+          <NavLink to="/business-automation">Free automation audit</NavLink>
+          <NavLink to="/contact">Contact</NavLink>
+          <Link className="button button-primary button-block" to="/contact">Get a quote</Link>
         </div>
       </div>
       {open && <button type="button" className="mobile-nav-backdrop" aria-label="Close menu" onClick={() => setOpen(false)} />}

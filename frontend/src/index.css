@@ -2,9 +2,9 @@
 
 :root {
   font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
-  color: #1d3027;
-  background: #fbfbf6;
-  color-scheme: light;
+  color: #f1f5ec;
+  background: #070807;
+  color-scheme: dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;

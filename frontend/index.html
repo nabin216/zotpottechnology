@@ -5,7 +5,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#1a3a28" />
+    <meta name="theme-color" content="#070807" />
     <meta name="description" content="ZotPot Technologies builds websites (Shopify, WordPress, Wix, React), custom software, AI automation and mobile apps, and runs digital marketing for growing businesses. Transparent pricing and free quotes." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ZotPot Technologies" />
@@ -19,6 +19,19 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://zotpot.co.uk/og-image.png" />
     <title>ZotPot Technologies | Web Development, Software &amp; Digital Marketing</title>
+    <script>
+      // Runs before first paint. "js" turns on scroll-reveal styles, "booted"
+      // skips the intro ring after the first page of a visit, and the timer
+      // shows everything if the app has not started within 4 seconds.
+      (function (d) {
+        d.classList.add('js')
+        try {
+          if (sessionStorage.getItem('zp-boot')) d.classList.add('booted')
+          else sessionStorage.setItem('zp-boot', '1')
+        } catch (e) { d.classList.add('booted') }
+        setTimeout(function () { if (!d.classList.contains('app-ready')) d.classList.add('reveal-all') }, 4000)
+      })(document.documentElement)
+    </script>
   </head>
   <body>
     <div id="root"></div>

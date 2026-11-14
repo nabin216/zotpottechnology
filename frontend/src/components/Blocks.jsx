@@ -181,7 +181,7 @@ export function CtaBand({
 
 export function SectionHeader({ kicker, title, text, align = 'center' }) {
   return (
-    <div className={`section-header ${align === 'left' ? 'is-left' : ''}`}>
+    <div className={`section-header ${align === 'left' ? 'is-left' : ''}`} data-reveal>
       {kicker && <span className="kicker">{kicker}</span>}
       <h2>{title}</h2>
       {text && <p>{text}</p>}

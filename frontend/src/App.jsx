@@ -17,6 +17,7 @@ import NotFoundPage from './pages/NotFound'
 import BusinessAutomationPage from './pages/BusinessAutomation'
 import ConsentBanner from './components/ConsentBanner'
 import { initTracking } from './data/tracking'
+import { useReveal } from './components/useReveal'
 import { CurrencyContext, detectCurrency, saveCurrency, setActiveCurrency } from './data/currency'
 
 function ScrollManager() {
@@ -55,6 +56,9 @@ export function AppShell() {
   useEffect(() => {
     initTracking()
   }, [])
+
+  // Sections settle into focus as they scroll into view, on every page.
+  useReveal(useLocation().pathname)
 
   return (
     <CurrencyContext.Provider value={currencyValue}>
