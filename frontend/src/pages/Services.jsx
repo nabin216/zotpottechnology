@@ -1,22 +1,23 @@
 import { Link } from 'react-router-dom'
-import { Arrow, CategoryIcon, CheckIcon } from '../components/ServiceIcons'
-import { CtaBand, SectionHeader, PricingNote } from '../components/Blocks'
+import { CategoryIcon, CheckIcon } from '../components/ServiceIcons'
+import { CtaBand, PricingNote } from '../components/Blocks'
+import Photo from '../components/Photo'
 import { usePageTitle } from '../components/usePageTitle'
-import { businessLines, categoriesIn, upcomingServices, startingPackage } from '../data/services'
+import { businessLines, categoriesIn, startingPackage } from '../data/services'
 import { formatPrice } from '../data/currency'
 
 function ServicesPage() {
-  usePageTitle('Services', 'Websites and e-commerce, software and AI automation, and growth, cloud and security services for small businesses.')
+  usePageTitle('Services', 'Workflow automation, AI agents, system integrations, agentic security and managed support for small businesses and large companies.')
 
   return (
     <>
       <section className="page-hero">
         <div className="shell">
           <span className="kicker">Our services</span>
-          <h1>Three business lines, one accountable team</h1>
+          <h1>Automate it, connect it, keep it safe</h1>
           <p className="page-hero-copy">
             Choose a service to see what's included, what isn't, and starting prices.
-            Not sure which you need? <Link to="/contact">Ask us</Link> and we'll point you in the right direction.
+            Not sure which you need? <Link to="/business-automation#audit">Book a free audit</Link> and we'll find your best first step.
           </p>
           <nav className="line-chips" aria-label="Jump to a business line">
             {businessLines.map((line, i) => (
@@ -37,6 +38,7 @@ function ServicesPage() {
                 <h2>{line.name}</h2>
                 <p>{line.desc}</p>
               </div>
+              <Photo name={line.photo} alt={line.photoAlt} sizes="(max-width: 680px) 100vw, 360px" />
             </div>
             <div className="services-list">
               {categoriesIn(line).map(c => {
@@ -79,27 +81,11 @@ function ServicesPage() {
         </section>
       ))}
 
-      <section className="section shell">
+      <section className="shell services-note">
         <PricingNote />
-        <SectionHeader
-          kicker="Available on request"
-          title="More ways we can help"
-          text="These services are scoped individually. Get in touch to discuss your requirements."
-        />
-        <div className="upcoming-grid">
-          {upcomingServices.map(s => (
-            <div className="upcoming" key={s.name}>
-              <h3>{s.name}</h3>
-              <p>{s.desc}</p>
-            </div>
-          ))}
-        </div>
-        <div className="center-link">
-          <Link className="text-link" to="/contact">Ask about these services <Arrow /></Link>
-        </div>
       </section>
 
-      <CtaBand title="Not sure where to start?" text="Tell us what you want to achieve and we'll recommend the right service, for free." />
+      <CtaBand title="Not sure where to start?" text="Tell us what you want to achieve and we'll recommend the right first step, for free." />
     </>
   )
 }

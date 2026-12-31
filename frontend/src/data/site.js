@@ -3,7 +3,7 @@
 // so the live site never shows a placeholder or a dead link.
 
 export const site = {
-  name: 'ZotPot Technologies',
+  name: 'ZotPot Automations',
   // Public address of the live site, no trailing slash (e.g. 'https://zotpot.co.uk').
   // Used for the sitemap and canonical links. Leave empty until the domain is live.
   url: 'https://zotpot.co.uk',

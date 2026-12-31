@@ -12,6 +12,8 @@ import AboutPage from './pages/About'
 import ContactPage from './pages/Contact'
 import PrivacyPage from './pages/Privacy'
 import TermsPage from './pages/Terms'
+import WorkflowsPage from './pages/Workflows'
+import SecurityPage from './pages/Security'
 import WorkPage from './pages/Work'
 import NotFoundPage from './pages/NotFound'
 import BusinessAutomationPage from './pages/BusinessAutomation'
@@ -74,6 +76,8 @@ export function AppShell() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/business-automation" element={<BusinessAutomationPage />} />
+          <Route path="/workflows" element={<WorkflowsPage />} />
+          <Route path="/security" element={<SecurityPage />} />
           <Route path="/work" element={<WorkPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/terms" element={<TermsPage />} />

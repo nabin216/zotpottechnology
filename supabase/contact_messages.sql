@@ -1,4 +1,4 @@
--- Contact form storage for the ZotPot Technologies website.
+-- Contact form storage for the ZotPot Automations website.
 -- Run once in Supabase: Dashboard → SQL Editor → New query → paste → Run.
 --
 -- Security model: the website uses the public (anon / publishable) key, which

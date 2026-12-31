@@ -1,0 +1,122 @@
+/* ═══════════════════════════════════════════
+   Photos, company plans, workflow cards and security page
+   Loaded after home.css. Colour tokens live in App.css :root.
+   ═══════════════════════════════════════════ */
+.photo { display: block; width: 100%; height: auto; object-fit: cover; }
+
+/* ─── Hero photo with example notifications ─── */
+.hero-photo { position: relative; padding-bottom: 56px; }
+.hero-photo .photo { aspect-ratio: 5 / 4.4; border-radius: 28px; border: 1px solid rgba(255, 255, 255, .12); object-position: 50% 30%; box-shadow: 0 40px 90px rgba(0, 0, 0, .55); }
+.hero-notes { position: absolute; left: -28px; bottom: 0; display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.hero-notes li {
+  display: flex; align-items: center; gap: 12px; width: max-content; max-width: 100%;
+  margin-left: calc(var(--i) * 26px); padding: 11px 18px 11px 12px;
+  border-radius: 16px; background: rgba(13, 16, 13, .93); border: 1px solid rgba(255, 255, 255, .14);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .45);
+}
+.note-icon { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 11px; background: var(--lime); color: var(--on-lime); }
+.note-icon svg { width: 21px; height: 21px; }
+.hero-notes li:last-child .note-icon { background: #ffc861; }
+.hero-notes strong { display: block; color: var(--ink); font-size: 14.5px; line-height: 1.3; }
+.hero-notes small { display: block; color: var(--text-body); font-size: 12.5px; }
+
+/* ─── Company plans ─── */
+.plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.plan { display: flex; flex-direction: column; overflow: hidden; border-radius: 22px; background: var(--card); border: 1px solid var(--border); }
+.plan.is-popular { border-color: var(--lime); }
+.plan-photo { position: relative; }
+.plan-photo .photo { aspect-ratio: 16 / 10; }
+.plan-photo span { position: absolute; left: 16px; bottom: 14px; padding: 5px 12px; border-radius: 999px; background: rgba(7, 8, 7, .86); color: var(--ink); font-size: 13px; font-weight: 600; }
+.plan-body { display: flex; flex: 1; flex-direction: column; padding: 24px 24px 26px; }
+.plan-body h3 { font-size: 23px; letter-spacing: -.02em; }
+.plan-body > p { margin: 8px 0 18px; color: var(--text-body); font-size: 15.5px; }
+.plan-price { margin: auto 0 20px; padding-top: 22px; }
+.plan-price strong { display: block; color: var(--ink); font-family: var(--heading); font-size: 32px; font-weight: 800; line-height: 1.1; letter-spacing: -.03em; }
+.plan-price strong span { color: var(--text-body); font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0; }
+.plan-price small { display: block; margin-top: 6px; color: var(--text-body); font-size: 13.5px; }
+
+/* ─── Flow section ─── */
+.flow-section { display: grid; grid-template-columns: .85fr 1.15fr; gap: 56px; align-items: center; }
+.flow-section .home-head { margin-bottom: 0; }
+
+/* ─── Workflow cards: a trigger, then steps on a line ─── */
+.recipe-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.recipe-grid > div { display: flex; }
+.recipe { display: flex; flex: 1; flex-direction: column; padding: 24px; border-radius: 20px; background: var(--card); border: 1px solid var(--border); transition: border-color .2s ease; }
+.recipe:hover { border-color: var(--lime-line); }
+.recipe header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.recipe-icon { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 13px; background: var(--lime-soft); color: var(--lime); }
+.recipe-icon svg { width: 24px; height: 24px; }
+.recipe-team { color: var(--text-body); font-size: 13.5px; font-weight: 600; }
+.recipe h3 { margin-top: 18px; font-size: 20px; line-height: 1.25; letter-spacing: -.015em; }
+.recipe ol { margin: 18px 0 0; padding: 0; list-style: none; }
+.recipe li { position: relative; padding: 0 0 12px 24px; color: var(--text-body); font-size: 14.5px; line-height: 1.5; }
+.recipe li::before { content: ''; position: absolute; left: 3px; top: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--card); box-shadow: 0 0 0 2px var(--lime); z-index: 1; }
+.recipe li:not(:last-child)::after { content: ''; position: absolute; left: 6px; top: 10px; bottom: -8px; width: 1px; background: var(--lime-line); }
+.recipe .is-trigger { color: var(--ink); font-weight: 600; }
+.recipe .is-trigger::before { background: var(--lime); }
+.recipe-person { display: flex; gap: 10px; margin: 6px 0 16px; padding: 12px 14px; border-radius: 12px; background: rgba(255, 200, 97, .09); color: #f0d9a4; font-size: 14px; line-height: 1.45; }
+.recipe-person svg { flex: none; width: 20px; height: 20px; color: #ffc861; }
+.recipe .text-link { margin-top: auto; }
+.team-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+
+/* ─── Page heroes with a photo ─── */
+.photo-hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; }
+.photo-hero > .photo { aspect-ratio: 5 / 4; border-radius: 24px; border: 1px solid var(--border); }
+.lp-audit-card { overflow: hidden; }
+.lp-audit-card .photo { width: calc(100% + 56px); max-width: none; margin: -28px -28px 24px; aspect-ratio: 16 / 8; object-position: 50% 35%; }
+.line-head-lg { align-items: center; }
+.line-head-lg > div { flex: 1; }
+.line-head-lg .photo { width: 300px; aspect-ratio: 16 / 7; border-radius: 16px; }
+.services-note { padding: 0 0 72px; }
+
+/* ─── Security page ─── */
+.risk-list { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.risk { padding: 26px; border-radius: 20px; background: var(--card); border: 1px solid var(--border); }
+.risk h3 { margin-top: 16px; font-size: 20px; }
+.risk p { margin-top: 8px; color: var(--text-body); font-size: 15.5px; }
+.risk .risk-fix { display: flex; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--ink); }
+.permission-section { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; }
+.permission-section h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15; letter-spacing: -.02em; }
+.permission-section > div > p { margin: 16px 0 24px; color: var(--text-body); font-size: 17px; }
+.permission-frame { overflow: hidden; border-radius: 20px; border: 1px solid var(--border); }
+.permission-sheet { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card); }
+.permission-sheet caption { padding: 16px 20px 4px; color: var(--text-body); font-size: 14px; text-align: left; background: var(--card); }
+.permission-sheet th, .permission-sheet td { padding: 15px 20px; border-bottom: 1px solid var(--border); font-size: 15px; font-weight: 500; text-align: left; }
+.permission-sheet thead th { color: var(--text-body); font-size: 13.5px; font-weight: 600; }
+.permission-sheet tr:last-child > * { border-bottom: 0; }
+.permission-sheet thead tr:last-child > * { border-bottom: 1px solid var(--border); }
+.rule { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.rule.is-auto { background: rgba(200, 255, 62, .14); color: var(--lime); }
+.rule.is-ask { background: rgba(255, 200, 97, .15); color: #ffc861; }
+.rule.is-never { background: rgba(255, 107, 132, .15); color: #ff8fa2; }
+
+/* The guardrails are a set, not a sequence: no arrows between them. */
+ul.plate-steps li + li::before { content: none; }
+.plate .button { margin: 0; }
+.pricing-tabs { grid-template-columns: repeat(3, 1fr); }
+
+/* ─── Responsive ─── */
+@media (max-width: 1240px) { .hero-notes { left: 12px; } }
+@media (max-width: 1080px) {
+  .recipe-grid { grid-template-columns: 1fr 1fr; }
+  .pricing-tabs { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .plan-grid, .flow-section, .photo-hero, .permission-section { grid-template-columns: 1fr; }
+  .flow-section, .photo-hero, .permission-section { gap: 36px; }
+  .hero-glow { inset: -8% 0; }
+  .plan-grid { max-width: 560px; margin: 0 auto; }
+  .hero-photo .photo { aspect-ratio: 3 / 2.4; }
+}
+@media (max-width: 680px) {
+  .recipe-grid, .risk-list { grid-template-columns: 1fr; gap: 14px; }
+  .recipe, .risk { padding: 20px 18px; }
+  .hero-photo { padding-bottom: 92px; }
+  .hero-notes { left: 10px; right: 10px; gap: 8px; }
+  .hero-notes li { margin-left: calc(var(--i) * 12px); padding: 8px 14px 8px 9px; }
+  .line-head-lg { flex-wrap: wrap; }
+  .line-head-lg .photo { width: 100%; order: -1; }
+  .lp-audit-card .photo { aspect-ratio: 16 / 9; }
+  .permission-sheet th, .permission-sheet td { padding: 12px 14px; font-size: 14px; }
+}

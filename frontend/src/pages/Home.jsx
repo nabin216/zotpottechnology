@@ -1,13 +1,15 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Arrow, CheckIcon } from '../components/ServiceIcons'
-import { FaqList, ProjectCard } from '../components/Blocks'
+import { CompanyPlans, FaqList, ProjectCard, WorkflowCard } from '../components/Blocks'
 import Logo from '../components/Logo'
+import Photo from '../components/Photo'
 import { usePageTitle } from '../components/usePageTitle'
 import { FlowIcon, LiveFlow } from '../components/Visuals'
 import { FoldPlate, LightStream, TiltGlass } from '../components/Motion'
 import { getCategory } from '../data/services'
 import { projects } from '../data/portfolio'
+import { workflows } from '../data/workflows'
 import { site } from '../data/site'
 import { convert, currentCurrency, money } from '../data/currency'
 import { sendEnquiry } from '../data/enquiries'
@@ -15,40 +17,23 @@ import { trackAuditConversion } from '../data/tracking'
 import { commitments, generalFaqs, processSteps } from '../data/company'
 
 const assurances = [
-  { icon: 'doc', title: 'Written proposals', text: 'A clear, detailed plan before we begin.' },
-  { icon: 'layers', title: 'Milestone payments', text: 'Pay in stages as the work progresses.' },
-  { icon: 'headset', title: 'Support after launch', text: 'Ongoing help to keep things running.' },
+  { icon: 'doc', title: 'Fixed written quotes', text: 'Know the price before we begin.' },
+  { icon: 'shield', title: 'Security built in', text: 'Limited access, approvals and logs.' },
+  { icon: 'headset', title: 'Looked after', text: 'Monitoring and support once it is live.' },
 ]
 
-const solutions = [
-  {
-    icon: 'spark',
-    title: 'Automate your admin',
-    text: 'Save time on everyday tasks like enquiries, bookings and reminders.',
-    points: ['AI enquiry assistants', 'Online booking and reminders', 'Invoice and follow-up workflows'],
-    to: '/business-automation',
-  },
-  {
-    icon: 'laptop',
-    title: 'Build a better website',
-    text: 'A modern, fast website that looks great and helps customers take action.',
-    points: ['WordPress, Shopify and custom builds', 'Mobile-first and search-ready', 'Enquiry forms that reach you'],
-    to: '/services/web-development',
-  },
-  {
-    icon: 'layers',
-    title: 'Connect your business',
-    text: 'Keep enquiries, customers and updates in one place, from CRM to email.',
-    points: ['CRM and booking systems', 'Tools that talk to each other', 'Simple reporting dashboards'],
-    to: '/services/custom-software',
-  },
+// Example notifications on the hero photo. Illustrative, not client data.
+const heroNotes = [
+  { icon: 'message', title: 'Enquiry answered', text: 'WhatsApp · replied in seconds' },
+  { icon: 'calendar', title: 'Booking confirmed', text: 'Tuesday 10:30 · reminder set' },
+  { icon: 'check', title: 'Waiting for your OK', text: 'Refund request · needs a person' },
 ]
 
-const journey = [
-  { icon: 'message', title: 'Capture the enquiry', text: 'A customer gets in touch through your website or WhatsApp.' },
-  { icon: 'calendar', title: 'Book the appointment', text: 'The system checks your availability and takes the booking.' },
-  { icon: 'bell', title: 'Keep everyone updated', text: 'Confirmations and reminders go out at the right time.' },
-  { icon: 'refresh', title: 'Follow up automatically', text: 'A friendly follow-up keeps the conversation going.' },
+const guardrails = [
+  { icon: 'key', title: 'Only the access it needs', text: 'A booking agent can see the calendar. It cannot open your accounts.' },
+  { icon: 'users', title: 'A person for big decisions', text: 'Payments, refunds and deletions wait for someone to approve.' },
+  { icon: 'list', title: 'A record of every action', text: 'See what each agent did, when and why.' },
+  { icon: 'power', title: 'An off switch', text: 'Pause any agent straight away. Your work carries on by hand.' },
 ]
 
 // An illustrative day, to show what the automations do. Not client data.
@@ -70,27 +55,31 @@ const tuesdayLog = [
 const homeFaqs = [
   {
     q: 'What can you automate?',
-    a: 'Most repeatable admin: answering enquiries, taking bookings, sending reminders and confirmations, chasing invoices, updating your CRM and producing reports. In a free audit we show you three tasks worth automating in your business.',
+    a: 'Most repeatable admin: answering enquiries, taking bookings, following up leads, chasing invoices, reading documents, onboarding staff and producing reports. In a free audit we show you three tasks worth automating in your business.',
   },
   {
-    q: 'Can you work with my existing website?',
-    a: 'Yes. We can add an enquiry assistant, booking and automations to the website and tools you already use, or rebuild the site if it is holding you back.',
+    q: 'Do we need to change the tools we use?',
+    a: 'Usually not. We connect the website, CRM, accounts and email you already have. If one of them is holding you back, we tell you and explain the options.',
   },
-  ...generalFaqs.filter(f => /cost|payments|long/i.test(f.q)).slice(0, 3),
+  {
+    q: 'Is it safe to let AI into our systems?',
+    a: 'It can be, with limits. Each agent gets only the access it needs, sensitive actions wait for a person, activity is logged and we test for misuse before launch. No AI is completely risk-free, so we design for what happens if something goes wrong.',
+  },
+  ...generalFaqs.filter(f => /cost|long|larger/i.test(f.q)).slice(0, 3),
   {
     q: 'What does the free audit include?',
     a: 'A 20-minute call to look at how enquiries, bookings and admin work today, three tasks we could automate, a rough idea of the hours saved, and a fixed price if you want us to build it. No obligation.',
   },
 ]
 
-// Starting prices for the meter come from the AI automation packages, so
+// Starting prices for the meter come from the service packages, so
 // they always match the pricing page.
-const automation = getCategory('ai-automation')
+const workflowPrices = getCategory('workflow-automation')
 const priceOf = (list, name, fallback) => list.find(i => i.name === name)?.price ?? fallback
-const WORKFLOW = priceOf(automation.packages, 'Workflow Automation', 349)
-const EXTRA_WORKFLOW = priceOf(automation.addons, 'Additional workflow', 199)
-const CHATBOT = priceOf(automation.packages, 'AI Website Chatbot', 599)
-const MONITORING = priceOf(automation.addons, 'Automation support and monitoring', 79)
+const WORKFLOW = priceOf(workflowPrices.packages, 'Single Workflow', 349)
+const EXTRA_WORKFLOW = priceOf(workflowPrices.addons, 'Additional workflow', 199)
+const CHATBOT = priceOf(getCategory('ai-agents').packages, 'AI Website Chatbot', 599)
+const MONITORING = priceOf(getCategory('managed-automation').packages, 'Care', 79)
 
 function PriceMeter() {
   const [count, setCount] = useState(2)
@@ -137,7 +126,7 @@ function PriceMeter() {
         <p className="meter-sub">
           one-off set-up{care && <> · then <b>{money(MONITORING)}/month</b></>}
         </p>
-        <Link className="button button-primary button-block" to="/contact?service=ai-automation">Get this quoted <Arrow /></Link>
+        <Link className="button button-primary button-block" to="/contact?service=workflow-automation">Get this quoted <Arrow /></Link>
         <p className="meter-note">
           Starting prices. Your final price is fixed in a written quote. Platform and AI usage fees are paid directly to the providers.
         </p>
@@ -180,7 +169,7 @@ function AuditForm() {
         email: data.email.trim(),
         phone: '',
         company: data.url.trim(),
-        service: 'AI Solutions & Business Automation',
+        service: 'Workflow Automation',
         package: 'Free automation audit',
         budget: '',
         message: [
@@ -255,7 +244,7 @@ function AuditForm() {
 }
 
 function HomePage() {
-  usePageTitle(null, 'AI automation, websites and connected systems for UK small businesses. Enquiry assistants, online booking and workflows, with clear prices and a free audit.')
+  usePageTitle(null, 'AI workflows and agents for small businesses and large companies, with security built in. Clear starting prices and a free automation audit.')
 
   return (
     <div className="home">
@@ -276,30 +265,38 @@ function HomePage() {
       <section className="hero">
         <div className="shell hero-grid">
           <div className="hero-content">
-            <span className="hero-kicker" data-reveal>Smarter systems. More time.</span>
+            <span className="hero-kicker" data-reveal>AI automation, done safely</span>
             <h1 data-reveal style={{ '--d': '80ms' }}>
               <span>Less admin.</span>
               <em>More business.</em>
             </h1>
             <p className="hero-copy" data-reveal style={{ '--d': '160ms' }}>
-              AI automation, websites and connected systems for UK small businesses.
-              We set up the workflows that answer, book, remind and follow up, so you don’t have to.
+              We build AI workflows and agents that answer customers, follow up leads, chase invoices
+              and move data between your tools. Your team gets its time back and stays in charge.
             </p>
             <div className="hero-actions" data-reveal style={{ '--d': '240ms' }}>
               <Link className="button button-primary button-lg" to="/business-automation">Book a free audit <Arrow /></Link>
-              <a className="hero-link" href="#solutions">Explore solutions <Arrow /></a>
+              <Link className="hero-link" to="/workflows">See workflow ideas <Arrow /></Link>
             </div>
             <ul className="hero-trust" data-reveal style={{ '--d': '320ms' }}>
-              <li><CheckIcon />Clear scope</li>
-              <li><CheckIcon />You own your systems</li>
-              <li><CheckIcon />Ongoing support</li>
+              <li><CheckIcon />Clear prices</li>
+              <li><CheckIcon />You own every workflow</li>
+              <li><CheckIcon />No technical skills needed</li>
             </ul>
           </div>
           <div className="hero-stage" data-reveal style={{ '--d': '200ms' }}>
             <span className="hero-glow" aria-hidden="true" />
-            <TiltGlass>
-              <LiveFlow />
-            </TiltGlass>
+            <div className="hero-photo">
+              <Photo name="counter" eager sizes="(max-width: 900px) 100vw, 620px" alt="A smiling business owner serving a customer at the counter" />
+              <ul className="hero-notes" aria-label="Example automation updates">
+                {heroNotes.map((n, i) => (
+                  <li key={n.title} style={{ '--i': i }}>
+                    <span className="note-icon"><FlowIcon name={n.icon} /></span>
+                    <span><strong>{n.title}</strong><small>{n.text}</small></span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
         <ul className="shell assure" data-reveal>
@@ -312,47 +309,68 @@ function HomePage() {
         </ul>
       </section>
 
-      {/* ─── SOLUTIONS ─── */}
+      {/* ─── COMPANY SIZE ─── */}
       <section className="section shell" id="solutions">
         <div className="home-head" data-reveal>
-          <span className="tag">Solutions</span>
-          <h2>Start with your biggest bottleneck.</h2>
-          <p>Practical, focused solutions that remove admin, win more business and keep things running smoothly.</p>
+          <h2>From corner shop to head office.</h2>
+          <p>The jobs change with the size of the company. The idea does not: let software do the repeating, and let people do the rest.</p>
         </div>
-        <div className="solution-grid">
-          {solutions.map((s, i) => (
-            <Link className="solution" to={s.to} key={s.title} data-reveal style={{ '--d': `${i * 90}ms` }}>
-              <span className="solution-icon"><FlowIcon name={s.icon} /></span>
-              <span className="solution-no">0{i + 1}</span>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-              <ul>
-                {s.points.map(p => <li key={p}>{p}</li>)}
-              </ul>
-              <span className="solution-link">Explore solution <Arrow /></span>
-            </Link>
-          ))}
+        <CompanyPlans />
+      </section>
+
+      {/* ─── ONE WORKFLOW, RUNNING ─── */}
+      <section className="section shell flow-section">
+        <div className="home-head is-left" data-reveal>
+          <h2>Watch one enquiry take care of itself.</h2>
+          <p>
+            A customer writes at 21:47. The assistant answers, checks the calendar and books them in.
+            Your CRM is updated, and if they need a person, your team is told.
+          </p>
+          <p>No new software for your customers to learn, and nothing for you to copy across in the morning.</p>
+          <Link className="hero-link" to="/services/ai-agents">How AI agents work <Arrow /></Link>
+        </div>
+        <div className="hero-stage" data-reveal style={{ '--d': '120ms' }}>
+          <span className="hero-glow" aria-hidden="true" />
+          <TiltGlass>
+            <LiveFlow />
+          </TiltGlass>
         </div>
       </section>
 
-      {/* ─── PLATE: opens out of the logo, folds back as you scroll on ─── */}
-      <section className="plate-section">
+      {/* ─── WORKFLOW IDEAS ─── */}
+      <section className="section shell" id="ideas">
+        <div className="home-head" data-reveal>
+          <h2>Pick a job you would like to stop doing.</h2>
+          <p>Six workflows companies often start with. Each one keeps a person in control where it matters.</p>
+        </div>
+        <div className="recipe-grid">
+          {workflows.filter(w => w.home).map((w, i) => (
+            <div key={w.id} data-reveal style={{ '--d': `${(i % 3) * 80}ms` }}><WorkflowCard workflow={w} /></div>
+          ))}
+        </div>
+        <p className="meter-more" data-reveal>
+          <Link className="hero-link" to="/workflows">See all {workflows.length} workflow ideas <Arrow /></Link>
+        </p>
+      </section>
+
+      {/* ─── SECURITY PLATE: opens out of the logo, folds back as you scroll on ─── */}
+      <section className="plate-section" id="security">
         <FoldPlate className="shell">
           <div className="plate-logo" aria-hidden="true"><Logo size={72} /></div>
           <div className="plate">
             <div className="plate-head">
-              <h2>One enquiry. A connected business.</h2>
-              <span className="tag is-solid">Illustrative use case</span>
+              <h2>Give AI a job, not the keys.</h2>
+              <Link className="button button-outline" to="/security">How we secure agents <Arrow /></Link>
             </div>
-            <ol className="plate-steps">
-              {journey.map((j, i) => (
-                <li key={j.title} style={{ '--i': i }}>
-                  <span className="plate-icon"><FlowIcon name={j.icon} /></span>
-                  <h3>{j.title}</h3>
-                  <p>{j.text}</p>
+            <ul className="plate-steps">
+              {guardrails.map((g, i) => (
+                <li key={g.title} style={{ '--i': i }}>
+                  <span className="plate-icon"><FlowIcon name={g.icon} /></span>
+                  <h3>{g.title}</h3>
+                  <p>{g.text}</p>
                 </li>
               ))}
-            </ol>
+            </ul>
           </div>
         </FoldPlate>
       </section>
@@ -360,13 +378,12 @@ function HomePage() {
       {/* ─── A TUESDAY ─── */}
       <section className="section shell tuesday">
         <div className="home-head is-left" data-reveal>
-          <span className="tag">A day, automated</span>
           <h2>A Tuesday, handled.</h2>
           <p>
             This is the kind of day your automations can take off your hands: enquiries answered, bookings made
             and reminders sent, with a person brought in only when one is needed.
           </p>
-          <Link className="hero-link" to="/business-automation">See what we automate <Arrow /></Link>
+          <Link className="hero-link" to="/business-automation">Find your first automation <Arrow /></Link>
         </div>
         <div className="dash" data-reveal style={{ '--d': '120ms' }}>
           <div className="dash-bar">
@@ -394,7 +411,6 @@ function HomePage() {
       {projects.length > 0 && (
         <section className="section shell">
           <div className="home-head" data-reveal>
-            <span className="tag">Work</span>
             <h2>Recent projects.</h2>
           </div>
           <div className="project-grid">
@@ -406,9 +422,8 @@ function HomePage() {
       {/* ─── HOW IT WORKS ─── */}
       <section className="section shell" id="how-it-works">
         <div className="home-head" data-reveal>
-          <span className="tag">How it works</span>
-          <h2>A clear plan, from day one.</h2>
-          <p>A simple, transparent process to get you up and running.</p>
+          <h2>From first call to first workflow.</h2>
+          <p>You do not need to know what to automate, or how. That is what the audit is for.</p>
         </div>
         <ol className="steps">
           {processSteps.map((p, i) => (
@@ -424,9 +439,8 @@ function HomePage() {
       {/* ─── PRICING METER ─── */}
       <section className="section shell" id="pricing">
         <div className="home-head" data-reveal>
-          <span className="tag">Pricing</span>
           <h2>Start small. Build as you grow.</h2>
-          <p>Drag the meter to see a starting price for your automation. Websites and other services are on the pricing page.</p>
+          <p>Drag the meter to see a starting price for your automation. AI agents, security and larger projects are on the pricing page.</p>
         </div>
         <PriceMeter />
         <p className="meter-more" data-reveal>
@@ -437,9 +451,8 @@ function HomePage() {
       {/* ─── WHY ZOTPOT ─── */}
       <section className="section shell">
         <div className="home-head" data-reveal>
-          <span className="tag">Why ZotPot</span>
           <h2>Your systems. Your control.</h2>
-          <p>Practical, transparent ways of working, so you get long-term value and never a black box.</p>
+          <p>How we work with every client, whatever the size of the project.</p>
         </div>
         <ul className="why-grid">
           {commitments.map((c, i) => (
@@ -456,7 +469,6 @@ function HomePage() {
       {site.testimonials.length > 0 && (
         <section className="section shell">
           <div className="home-head" data-reveal>
-            <span className="tag">Clients</span>
             <h2>What our clients say.</h2>
           </div>
           <div className="testimonial-grid">
@@ -473,7 +485,6 @@ function HomePage() {
       {/* ─── FAQ ─── */}
       <section className="section shell faq-section">
         <div className="home-head is-left" data-reveal>
-          <span className="tag">FAQ</span>
           <h2>Frequently asked questions.</h2>
           <p>Straight answers to common questions about how we work.</p>
         </div>

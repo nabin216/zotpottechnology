@@ -1,9 +1,10 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, Navigate, useParams } from 'react-router-dom'
 import { Arrow, CategoryIcon, CheckIcon } from '../components/ServiceIcons'
-import { PackageCard, CostBreakdown, FaqList, CtaBand, SectionHeader, PricingNote, ProjectCard, SwipeHint } from '../components/Blocks'
+import { PackageCard, CostBreakdown, FaqList, CtaBand, SectionHeader, PricingNote, ProjectCard, SwipeHint, WorkflowCard } from '../components/Blocks'
 import { usePageTitle } from '../components/usePageTitle'
-import { getCategory, startingPackage, lineOf, categoriesIn } from '../data/services'
+import { getCategory, startingPackage, lineOf, categoriesIn, movedServices } from '../data/services'
 import { projectsFor } from '../data/portfolio'
+import { workflows } from '../data/workflows'
 import { site } from '../data/site'
 import { formatPrice } from '../data/currency'
 import { processSteps } from '../data/company'
@@ -14,12 +15,14 @@ function ServiceDetailPage() {
   const c = getCategory(id)
   usePageTitle(c?.name ?? 'Page not found', c?.summary)
 
+  if (!c && Object.hasOwn(movedServices, id)) return <Navigate to={movedServices[id]} replace />
   if (!c) return <NotFoundPage />
 
   const start = startingPackage(c)
   const line = lineOf(c.id)
   const related = categoriesIn(line).filter(r => r.id !== c.id).slice(0, 3)
   const work = projectsFor(c.id)
+  const ideas = workflows.filter(w => w.service === c.id).slice(0, 3)
 
   return (
     <div style={{ '--cat': c.color }}>
@@ -66,13 +69,22 @@ function ServiceDetailPage() {
       </section>
 
       <section className="section shell">
-        <SectionHeader kicker="What we offer" title={`Our ${c.short.toLowerCase()} services`} align="left" />
+        <SectionHeader kicker="What we offer" title="What we can do for you" align="left" />
         <ul className="offer-grid">
           {c.offerings.map(o => (
             <li key={o}><CheckIcon />{o}</li>
           ))}
         </ul>
       </section>
+
+      {ideas.length > 0 && (
+        <section className="section shell section-top-0">
+          <SectionHeader kicker="Examples" title={ideas.length > 1 ? 'Workflows you could start with' : 'A workflow you could start with'} align="left" />
+          <div className="recipe-grid">
+            {ideas.map(w => <WorkflowCard key={w.id} workflow={w} />)}
+          </div>
+        </section>
+      )}
 
       <section className="section section-tint" id="packages">
         <div className="shell">
@@ -115,7 +127,7 @@ function ServiceDetailPage() {
       </section>
 
       <section className="section shell faq-section">
-        <SectionHeader kicker="FAQ" title={`${c.short} questions`} align="left" />
+        <SectionHeader kicker="FAQ" title="Common questions" align="left" />
         <FaqList faqs={c.faqs} />
       </section>
 
@@ -137,7 +149,7 @@ function ServiceDetailPage() {
         </div>
       </section>
 
-      <CtaBand title={`Ready to start your ${c.short.toLowerCase()} project?`} />
+      <CtaBand title="Not sure if this is the right place to start?" />
     </div>
   )
 }

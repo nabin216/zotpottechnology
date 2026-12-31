@@ -11,11 +11,11 @@ function MobileActionBar() {
     <div className="mobile-action-bar">
       {pathname === '/business-automation'
         ? <a className="button button-primary" href="#audit">Book free audit</a>
-        : <Link className="button button-primary" to="/contact">Get a free quote</Link>}
+        : <Link className="button button-primary" to="/business-automation#audit">Book free audit</Link>}
       {site.whatsapp && (
         <a
           className="button mab-whatsapp"
-          href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hi ZotPot, I would like to ask about your services.')}`}
+          href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hi ZotPot, I would like to ask about automating my business.')}`}
           target="_blank"
           rel="noopener noreferrer"
         >

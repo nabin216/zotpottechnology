@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
 const { render } = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href)
-const { routes } = await import(pathToFileURL(path.join(root, 'src', 'data', 'routes.js')).href)
+const { routes, redirects } = await import(pathToFileURL(path.join(root, 'src', 'data', 'routes.js')).href)
 const { site } = await import(pathToFileURL(path.join(root, 'src', 'data', 'site.js')).href)
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf-8')
@@ -51,5 +51,20 @@ for (const route of routes) {
   fs.writeFileSync(path.join(file, 'index.html'), html)
 }
 
+// Old addresses get a tiny page that sends people and search engines onwards.
+const base = (process.env.VITE_BASE || '/').replace(/\/$/, '')
+for (const [from, to] of Object.entries(redirects)) {
+  const html = `<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><title>This page has moved</title>
+<link rel="canonical" href="${site.url}${to}"><meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=${base}${to}"></head>
+<body><p>This page has moved. <a href="${base}${to}">Continue</a></p></body></html>
+`
+  const file = path.join(dist, from.slice(1))
+  fs.writeFileSync(`${file}.html`, html)
+  fs.mkdirSync(file, { recursive: true })
+  fs.writeFileSync(path.join(file, 'index.html'), html)
+}
+
 fs.rmSync(path.join(root, 'dist-ssr'), { recursive: true, force: true })
-console.log(`Prerendered ${routes.length} pages.`)
+console.log(`Prerendered ${routes.length} pages and ${Object.keys(redirects).length} redirects.`)

@@ -41,7 +41,7 @@ function seo() {
         '@context': 'https://schema.org',
         '@type': 'ProfessionalService',
         name: site.legal.registeredName || site.name,
-        description: 'Web development, custom software, AI automation and digital marketing for small businesses.',
+        description: 'AI workflow automation, AI agents and agentic security for businesses of every size.',
         email: site.email,
         ...(site.url && { url: site.url, logo: `${site.url}/logo-512.png`, image: `${site.url}/og-image.png` }),
         ...(site.phone && { telephone: site.phone }),

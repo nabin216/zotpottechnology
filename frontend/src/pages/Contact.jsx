@@ -12,9 +12,12 @@ const budgetRanges = () => [
   `${money(500)} – ${money(1500)}`,
   `${money(1500)} – ${money(5000)}`,
   `${money(5000)} – ${money(10000)}`,
-  `Over ${money(10000)}`,
+  `${money(10000)} – ${money(25000)}`,
+  `Over ${money(25000)}`,
   'Not sure yet',
 ]
+
+const companySizes = { small: '1–20 people', growing: '20–250 people', large: '250+ people' }
 
 const nextSteps = [
   `We reply within ${site.quoteTurnaround}`,
@@ -30,12 +33,12 @@ function validate(data) {
   if (data.name.trim().length < 2) errors.name = 'Please enter your name.'
   if (!EMAIL_RE.test(data.email.trim())) errors.email = 'Please enter a valid email address, e.g. name@business.com.'
   if (data.phone && !/^[+\d][\d\s()-]{6,}$/.test(data.phone.trim())) errors.phone = 'Please enter a valid phone number, or leave it blank.'
-  if (data.message.trim().length < 20) errors.message = 'Please tell us a little more about your project (at least 20 characters).'
+  if (data.message.trim().length < 20) errors.message = 'Please tell us a little more about what you need (at least 20 characters).'
   return errors
 }
 
 function ContactPage() {
-  usePageTitle('Contact', `Get a free consultation and a fixed quote within ${site.quoteTurnaround}.`)
+  usePageTitle('Contact', `Tell us what you want to automate. Free consultation and a fixed quote within ${site.quoteTurnaround}.`)
   const [params] = useSearchParams()
 
   const empty = {
@@ -46,6 +49,7 @@ function ContactPage() {
     service: getCategory(params.get('service'))?.id ?? '',
     package: params.get('package') ?? '',
     budget: '',
+    size: Object.hasOwn(companySizes, params.get('size') ?? '') ? params.get('size') : '',
     message: '',
     website: '', // honeypot: real visitors never see or fill this
   }
@@ -71,6 +75,7 @@ function ContactPage() {
       `Service: ${serviceName}`,
       formData.package ? `Package: ${formData.package}` : null,
       formData.budget ? `Budget: ${formData.budget}` : null,
+      formData.size ? `Company size: ${companySizes[formData.size]}` : null,
       '',
       formData.message,
       '',
@@ -104,7 +109,9 @@ function ContactPage() {
 
     setStatus('sending')
     try {
-      const { website: _honeypot, ...payload } = formData
+      const { website: _honeypot, size, ...payload } = formData
+      // Stored inside the message, so the database table needs no new column.
+      if (size) payload.message = `Company size: ${companySizes[size]}\n\n${payload.message}`
       await sendEnquiry({ ...payload, name: payload.name.trim(), email: payload.email.trim(), service: serviceName })
       setStatus('sent')
       window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -143,9 +150,9 @@ function ContactPage() {
       <div className="shell contact-grid">
         <div className="contact-intro">
           <span className="kicker">Contact</span>
-          <h1>Let's talk about your project</h1>
+          <h1>What would you like to automate?</h1>
           <p className="page-hero-copy">
-            Tell us what you need and we'll get back to you within {site.quoteTurnaround} with ideas,
+            Describe the task in your own words. We'll get back to you within {site.quoteTurnaround} with ideas,
             a recommended approach and a clear price. The consultation is free, with no obligation.
           </p>
 
@@ -199,7 +206,7 @@ function ContactPage() {
             <div className="done-next">
               <h3>While you wait</h3>
               <Link to="/pricing">Compare our packages and prices</Link>
-              <Link to="/services">Browse all services</Link>
+              <Link to="/workflows">Browse workflow ideas</Link>
             </div>
             <button type="button" className="text-button" onClick={reset}>Send another request</button>
           </div>
@@ -246,17 +253,24 @@ function ContactPage() {
                 </select>
               </div>
             </div>
+            <div className="form-group">
+              <label htmlFor="size">Company size</label>
+              <select {...fieldProps('size')}>
+                <option value="">Select a size</option>
+                {Object.entries(companySizes).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+              </select>
+            </div>
             {formData.package && (
               <p className="form-package">
-                <CheckIcon /> Package: <strong>{formData.package}</strong>
+                <CheckIcon /> Interested in: <strong>{formData.package}</strong>
                 <button type="button" onClick={() => setFormData(prev => ({ ...prev, package: '' }))}>Remove</button>
               </p>
             )}
             <div className="form-group">
-              <label htmlFor="message">Tell us about your project *</label>
+              <label htmlFor="message">What takes up too much time? *</label>
               <textarea
                 rows={5}
-                placeholder="What would you like to build or improve? Any deadline or examples you like?"
+                placeholder="e.g. we copy orders from email into our accounts every morning"
                 required
                 {...fieldProps('message')}
               />

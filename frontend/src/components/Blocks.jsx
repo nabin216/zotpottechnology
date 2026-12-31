@@ -3,7 +3,9 @@ import { Arrow, CheckIcon } from './ServiceIcons'
 import { site } from '../data/site'
 import { formatPrice, pricingNote, localizeText } from '../data/currency'
 import CurrencySwitch from './CurrencySwitch'
-import { getCategory } from '../data/services'
+import { companyPlans, getCategory } from '../data/services'
+import { FlowIcon } from './Visuals'
+import Photo from './Photo'
 
 export function PackageCard({ pkg, category }) {
   const quoteLink = `/contact?service=${category.id}&package=${encodeURIComponent(pkg.name)}`
@@ -160,8 +162,8 @@ export function ProjectCard({ project }) {
 }
 
 export function CtaBand({
-  title = 'Tell us about your project',
-  text = `Free consultation and a written quote within ${site.quoteTurnaround}. No obligation.`,
+  title = 'Find your first automation',
+  text = `Book a free 20-minute audit and get a written quote within ${site.quoteTurnaround}. No obligation.`,
 }) {
   return (
     <section className="cta-band">
@@ -171,7 +173,7 @@ export function CtaBand({
           <p>{text}</p>
         </div>
         <div className="cta-actions">
-          <Link className="button button-light" to="/contact">Get a free quote <Arrow /></Link>
+          <Link className="button button-light" to="/business-automation#audit">Book a free audit <Arrow /></Link>
           <Link className="button button-ghost-light" to="/pricing">View pricing</Link>
         </div>
       </div>
@@ -186,5 +188,57 @@ export function SectionHeader({ kicker, title, text, align = 'center' }) {
       <h2>{title}</h2>
       {text && <p>{text}</p>}
     </div>
+  )
+}
+
+// Three starting points by company size, each with a photo and a price.
+export function CompanyPlans() {
+  return (
+    <div className="plan-grid">
+      {companyPlans.map((p, i) => (
+        <article className={`plan ${p.popular ? 'is-popular' : ''}`} key={p.id} data-reveal style={{ '--d': `${i * 90}ms` }}>
+          <div className="plan-photo">
+            <Photo name={p.photo} alt={p.photoAlt} sizes="(max-width: 900px) 100vw, 380px" />
+            <span>{p.people}</span>
+          </div>
+          <div className="plan-body">
+            <h3>{p.size}</h3>
+            <p>{p.text}</p>
+            <ul className="check-list">
+              {p.features.map(f => <li key={f}><CheckIcon />{f}</li>)}
+            </ul>
+            <div className="plan-price">
+              {p.price == null
+                ? <><strong>Custom quote</strong><small>Priced after a free scoping call</small></>
+                : <><strong><span>From</span> {formatPrice(p.price)}</strong><small>set-up, then optional care from {formatPrice(p.monthly)}/month</small></>}
+            </div>
+            <Link className={`button ${p.popular ? 'button-primary' : 'button-outline'} button-block`} to={p.to}>
+              {p.price == null ? 'Plan a pilot' : 'Get a quote'} <Arrow />
+            </Link>
+          </div>
+        </article>
+      ))}
+    </div>
+  )
+}
+
+// One example workflow: what starts it, what happens, where a person decides.
+export function WorkflowCard({ workflow: w }) {
+  return (
+    <article className="recipe">
+      <header>
+        <span className="recipe-icon"><FlowIcon name={w.icon} /></span>
+        <span className="recipe-team">{w.team}</span>
+      </header>
+      <h3>{w.title}</h3>
+      <ol>
+        <li className="is-trigger">{w.trigger}</li>
+        {w.steps.map(s => <li key={s}>{s}</li>)}
+      </ol>
+      <p className="recipe-person"><FlowIcon name="users" />{w.person}</p>
+      <Link className="text-link" to={`/contact?service=${w.service}&package=${encodeURIComponent(w.title)}`} aria-label={`Automate this: ${w.title}`}>
+        Automate this <Arrow />
+      </Link>
+    </article>
   )
 }

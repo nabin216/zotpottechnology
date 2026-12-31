@@ -1,73 +1,52 @@
 import { Link } from 'react-router-dom'
 import { Arrow, CheckIcon } from '../components/ServiceIcons'
 import { CtaBand, SectionHeader } from '../components/Blocks'
+import Photo from '../components/Photo'
 import { usePageTitle } from '../components/usePageTitle'
-import { commitments, audiences, positioning } from '../data/company'
+import { commitments } from '../data/company'
 import { businessLines } from '../data/services'
-
-const values = [
-  { title: 'Clarity', text: 'Plain language, published prices and written scopes. You always know what you are paying for.' },
-  { title: 'Quality', text: 'Fast, secure, accessible work built with modern tools and tested before it reaches you.' },
-  { title: 'Ownership', text: 'Your business, your assets. Everything we create is handed over to you in full.' },
-  { title: 'Responsibility', text: 'We handle your data carefully and carry out security work only with written authorisation.' },
-]
 
 const promises = [
   'A fixed, written quote before work begins',
   'Regular progress updates and a single point of contact',
-  'Your code, designs and accounts in your name',
+  'Your workflows, agents and accounts in your name',
   'Honest advice, even when it means a smaller project',
 ]
 
 const wontDo = [
-  'Guarantee #1 Google rankings or specific sales numbers',
-  'Lock you into contracts or proprietary platforms',
-  'Promise certifications or compliance outcomes we cannot deliver',
+  'Give an AI agent more access than its job needs',
+  'Promise specific savings, sales or ad results',
+  'Lock you into contracts or platforms you cannot leave',
   'Run any security testing without written permission',
 ]
 
 function AboutPage() {
-  usePageTitle('About us', 'ZotPot Technologies is a technology studio offering web development, software, AI automation and digital marketing.')
+  usePageTitle('About us', 'ZotPot Automations builds AI workflows and agents for small businesses and large companies, with security built in from the start.')
 
   return (
     <>
       <section className="page-hero">
-        <div className="shell about-hero">
+        <div className="shell photo-hero">
           <div>
-            <span className="kicker">About us</span>
-            <h1>A technology partner that speaks your language</h1>
+            <h1>We automate the work nobody enjoys</h1>
             <p className="page-hero-copy">
-              ZotPot Technologies provides {positioning.toLowerCase()}. We help local businesses, online brands,
-              startups and established small teams get online, work smarter and reach more customers. Web development,
-              software, AI automation and digital marketing come from one team, so you don't have to coordinate
-              several different freelancers.
+              ZotPot Automations does one thing: we help companies hand their repetitive work to software, safely.
+              That might be one workflow for a shop owner, or a programme of AI agents across several departments.
+            </p>
+            <p className="page-hero-copy">
+              AI is moving quickly, and most companies are unsure where to begin. We explain it in plain language,
+              start with something useful and keep people in charge.
             </p>
           </div>
-          <div className="about-mission">
-            <h2>Our mission</h2>
-            <p>
-              To make professional technology affordable and understandable for every business,
-              with transparent pricing, honest advice and work that delivers real value.
-            </p>
-          </div>
+          <Photo name="workshop" eager alt="A group planning ideas with sticky notes around a table" sizes="(max-width: 900px) 100vw, 520px" />
         </div>
       </section>
 
       <section className="section shell">
-        <SectionHeader kicker="Who we serve" title="The businesses we work best with" />
-        <div className="audience-grid">
-          {audiences.map(a => (
-            <Link className="audience-card" to={a.to} key={a.title}>
-              <h3>{a.title}</h3>
-              <p>{a.text}</p>
-              <ul>{a.needs.map(n => <li key={n}>{n}</li>)}</ul>
-            </Link>
-          ))}
-        </div>
+        <SectionHeader title="What we do" align="left" />
         <div className="line-summary">
-          {businessLines.map((line, i) => (
+          {businessLines.map(line => (
             <Link to={`/services#${line.id}`} key={line.id}>
-              <span>{String(i + 1).padStart(2, '0')}</span>
               <strong>{line.name}</strong>
               <small>{line.desc}</small>
             </Link>
@@ -75,22 +54,8 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="section section-tint">
-        <div className="shell">
-          <SectionHeader kicker="Our values" title="What guides our work" />
-          <div className="factor-grid">
-            {values.map(v => (
-              <div className="factor" key={v.title}>
-                <h3>{v.title}</h3>
-                <p>{v.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="shell promise-grid">
+      <section className="section shell section-top-0">
+        <div className="promise-grid">
           <div className="promise-card">
             <h2>What we promise</h2>
             <ul className="check-list">
@@ -107,7 +72,7 @@ function AboutPage() {
       </section>
 
       <section className="section shell section-top-0">
-        <SectionHeader kicker="Why clients choose us" title="How we work" />
+        <SectionHeader title="How we work" />
         <div className="commit-grid">
           {commitments.map(c => (
             <div className="commit" key={c.title}>
@@ -118,7 +83,7 @@ function AboutPage() {
           ))}
         </div>
         <div className="center-link">
-          <Link className="text-link" to="/services">Explore our services <Arrow /></Link>
+          <Link className="text-link" to="/workflows">See what you could automate <Arrow /></Link>
         </div>
       </section>
 

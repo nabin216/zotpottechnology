@@ -33,27 +33,27 @@ function TermsPage() {
 
       <h2>3. Third-party costs</h2>
       <p>
-        Domains, hosting, software licences, premium plugins, app store accounts, advertising spend and AI usage are paid
+        Automation platforms, AI usage, message fees, hosting, software licences and advertising spend are paid
         by you directly to the provider and set up in your name wherever possible.
       </p>
 
       <h2>4. Revisions and approvals</h2>
       <p>
-        Each package states the number of revision rounds included. We need your feedback and content within a reasonable
+        Your proposal states what we test and how you approve it. We need your feedback and access to the agreed systems within a reasonable
         time to keep to the agreed timeline. Delays in feedback may move the delivery date.
       </p>
 
       <h2>5. Ownership</h2>
       <p>
-        Once full payment is received, you own the final designs, code and content we create for you. We may reuse general
+        Once full payment is received, you own the workflows, agents, code and documents we create for you. We may reuse general
         know-how and non-client-specific components. We will only show your project in our portfolio with your permission.
       </p>
 
       <h2>6. Support and warranties</h2>
       <p>
         Each package includes the free support period stated in it, covering fixes to defects in our work. Ongoing changes
-        and maintenance are available through a care plan or quoted separately. We cannot guarantee search rankings,
-        advertising results, sales figures or the behaviour of third-party services.
+        and maintenance are available through a monthly plan or quoted separately. We cannot guarantee advertising results, savings, sales
+        figures or the behaviour of third-party services.
       </p>
 
       <h2>7. Security work</h2>
@@ -62,16 +62,23 @@ function TermsPage() {
         Our assessments are not a certification of compliance.
       </p>
 
-      <h2>8. Monthly services and cancellation</h2>
+      <h2>8. Automations and AI</h2>
+      <p>
+        AI can make mistakes. We test each automation, limit its access and add approval steps where agreed, but you remain
+        responsible for decisions made with its output and for telling us about sensitive data or legal duties that apply to
+        your business. Please keep approval steps and alerts switched on, and tell us if something looks wrong.
+      </p>
+
+      <h2>9. Monthly services and cancellation</h2>
       <p>
         Monthly services can be cancelled with 30 days' written notice after any minimum term stated in the plan. Projects
         cancelled part-way are charged for the work completed to date.
       </p>
 
-      <h2>9. Confidentiality</h2>
+      <h2>10. Confidentiality</h2>
       <p>We keep your business information confidential and are happy to sign a non-disclosure agreement on request.</p>
 
-      <h2>10. Contact</h2>
+      <h2>11. Contact</h2>
       <p>
         Questions about these terms? Email <a href={`mailto:${site.email}`}>{site.email}</a> or use our{' '}
         <Link to="/contact">contact form</Link>.

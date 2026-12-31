@@ -2,8 +2,8 @@ import { createContext, useContext, useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { site } from '../data/site'
 
-const BASE = 'ZotPot Technologies'
-const DEFAULT_TITLE = `${BASE} | Web Development, Software & Digital Marketing`
+const BASE = 'ZotPot Automations'
+const DEFAULT_TITLE = `${BASE} | AI Workflow Automation & Agentic Security`
 
 // During build-time prerendering, pages report their title and description
 // through this callback so they can be written into each page's HTML <head>.

@@ -1,6 +1,6 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import { Arrow, CategoryIcon } from '../components/ServiceIcons'
-import { PackageCard, CostBreakdown, FaqList, CtaBand, SectionHeader, PricingNote, SwipeHint } from '../components/Blocks'
+import { CompanyPlans, PackageCard, CostBreakdown, FaqList, CtaBand, SectionHeader, PricingNote, SwipeHint } from '../components/Blocks'
 import { usePageTitle } from '../components/usePageTitle'
 import { categories, getCategory, businessLines, categoriesIn } from '../data/services'
 import { site } from '../data/site'
@@ -9,14 +9,14 @@ import CurrencySwitch from '../components/CurrencySwitch'
 import { generalFaqs } from '../data/company'
 
 const priceFactors = [
-  { title: 'Scope', text: 'Number of pages, screens, features or workflows.' },
-  { title: 'Content', text: 'Whether you supply text and images or we create them.' },
-  { title: 'Integrations', text: 'Payment gateways, CRMs, APIs and other systems to connect.' },
+  { title: 'Scope', text: 'How many workflows, agents and steps you need.' },
+  { title: 'Systems', text: 'How many tools we connect, and how easy they are to work with.' },
+  { title: 'Risk', text: 'Sensitive data and actions need more testing and approval steps.' },
   { title: 'Timeline', text: 'Urgent deadlines may need extra resources.' },
 ]
 
 function PricingPage() {
-  usePageTitle('Pricing', 'Published starting prices, package contents and exclusions for websites, Shopify stores, software, AI automation, SEO, IT support and more.')
+  usePageTitle('Pricing', 'Published starting prices for workflow automation, AI agents, integrations, agentic security and managed support, for companies of every size.')
   const [params, setParams] = useSearchParams()
   const active = getCategory(params.get('service')) ?? categories[0]
 
@@ -36,7 +36,13 @@ function PricingPage() {
         </div>
       </section>
 
-      <section className="section pricing-section shell">
+      <section className="section shell">
+        <SectionHeader title="Start from the size of your company" text="Typical starting points. Mix and match any of the individual services below." />
+        <CompanyPlans />
+      </section>
+
+      <section className="section pricing-section shell section-top-0" id="services">
+        <SectionHeader title="Or choose a single service" />
         <div className="pricing-tabs" role="group" aria-label="Choose a service to compare prices">
           {businessLines.map(line => (
             <div className="pricing-tab-group" key={line.id}>
@@ -99,7 +105,7 @@ function PricingPage() {
               <li><strong>Projects under {money(2000)}:</strong> 50% to start, 50% on completion.</li>
               <li><strong>Larger projects:</strong> split into agreed milestones.</li>
               <li><strong>Monthly services:</strong> billed at the start of each month. Minimum terms are listed on each plan.</li>
-              <li><strong>Third-party costs</strong> (hosting, domains, licences, ad spend, AI usage) are paid directly to the provider.</li>
+              <li><strong>Third-party costs</strong> (automation platforms, AI usage, messages, licences) are paid directly to the provider.</li>
               <li><strong>Currency and tax:</strong> all prices are in {currentCurrency().code}. {site.taxNote}</li>
             </ul>
             <p className="payment-terms-link">Full details are in our <Link to="/terms">terms of service</Link>.</p>
@@ -112,7 +118,7 @@ function PricingPage() {
         <FaqList faqs={generalFaqs} />
       </section>
 
-      <CtaBand title="Need a custom quote?" text={`Describe your project and we'll send a fixed price within ${site.quoteTurnaround}.`} />
+      <CtaBand title="Need a custom quote?" text={`Tell us what you want to automate and we'll send a fixed price within ${site.quoteTurnaround}.`} />
     </>
   )
 }

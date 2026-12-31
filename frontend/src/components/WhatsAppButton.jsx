@@ -5,7 +5,7 @@ function WhatsAppButton() {
   return (
     <a
       className="whatsapp-fab"
-      href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hi ZotPot, I would like to ask about your services.')}`}
+      href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hi ZotPot, I would like to ask about automating my business.')}`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"

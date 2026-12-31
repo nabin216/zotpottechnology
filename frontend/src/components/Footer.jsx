@@ -66,11 +66,11 @@ function Footer() {
       <div className="shell footer-grid">
         <div className="footer-brand-col">
           <Link className="footer-brand" to="/">
-            <Logo size={30} /> <span>Zot<b>Pot</b> Technologies</span>
+            <Logo size={30} /> <span>Zot<b>Pot</b> Automations</span>
           </Link>
           <p>
-            Websites, software, AI automation and digital marketing for ambitious small businesses.
-            Clear pricing, honest advice and work you fully own.
+            AI workflows and agents for small businesses and large companies.
+            Clear pricing, security from the start and automations you fully own.
           </p>
           {activeSocial.length > 0 && (
             <div className="social-links" aria-label="Social links">
@@ -94,6 +94,8 @@ function Footer() {
           <h5>Company</h5>
           <Link to="/about">About us</Link>
           {projects.length > 0 && <Link to="/work">Our work</Link>}
+          <Link to="/workflows">Workflow ideas</Link>
+          <Link to="/security">Security</Link>
           <Link to="/pricing">Pricing</Link>
           <Link to="/business-automation">Free automation audit</Link>
           <Link to="/contact">Contact</Link>

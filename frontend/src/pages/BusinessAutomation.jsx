@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Arrow, CategoryIcon, CheckIcon } from '../components/ServiceIcons'
 import { FaqList, SectionHeader } from '../components/Blocks'
+import Photo from '../components/Photo'
 import { usePageTitle } from '../components/usePageTitle'
 import { currentCurrency, formatPrice } from '../data/currency'
 import { site } from '../data/site'
@@ -15,13 +16,13 @@ import { trackAuditConversion } from '../data/tracking'
 const solutions = [
   {
     id: 'chatbots',
-    icon: 'ai-automation',
-    color: '#6366f1',
+    icon: 'ai-agents',
+    color: '#4cc4ff',
     title: 'AI chatbots that answer enquiries 24/7',
     problem: 'Missed messages are missed customers, especially evenings and weekends.',
     points: [
       'Answers questions on your website, WhatsApp and Instagram',
-      'Trained on your services, prices and FAQs',
+      'Answers from your services, prices and FAQs',
       'Captures leads and hands hot ones to you',
       'Books calls or appointments directly',
     ],
@@ -29,8 +30,8 @@ const solutions = [
   },
   {
     id: 'bookings',
-    icon: 'custom-software',
-    color: '#ea580c',
+    icon: 'workflow-automation',
+    color: '#c8ff3e',
     title: 'Bookings and reminders on autopilot',
     problem: 'Back-and-forth scheduling and no-shows cost you hours and money every week.',
     points: [
@@ -43,8 +44,8 @@ const solutions = [
   },
   {
     id: 'invoices',
-    icon: 'data-analytics',
-    color: '#0891b2',
+    icon: 'finance-document-automation',
+    color: '#c8ff3e',
     title: 'Invoices sent and payments chased for you',
     problem: 'Chasing unpaid invoices is awkward, slow and easy to forget.',
     points: [
@@ -57,8 +58,8 @@ const solutions = [
   },
   {
     id: 'workflows',
-    icon: 'cloud-devops',
-    color: '#2563eb',
+    icon: 'integrations',
+    color: '#4cc4ff',
     title: 'Your tools connected, data entry gone',
     problem: 'Copying details between forms, spreadsheets, email and your CRM wastes your team’s time.',
     points: [
@@ -81,7 +82,10 @@ const interests = [
   'Enquiries / AI chatbot',
   'Bookings & reminders',
   'Invoices & payments',
+  'Leads & ad follow-up',
+  'Documents & data entry',
   'Connecting my tools',
+  'AI agent security',
   'Something else',
 ]
 
@@ -147,7 +151,7 @@ function AuditForm() {
         email: data.email.trim(),
         phone: data.phone,
         company: data.company,
-        service: 'AI Solutions & Business Automation',
+        service: 'Workflow Automation',
         package: 'Free automation audit',
         budget: '',
         message: [
@@ -295,8 +299,8 @@ function SavingsCalculator() {
 
 function BusinessAutomationPage() {
   usePageTitle(
-    'Business Automation for UK Small Businesses',
-    'AI chatbots, automated bookings, invoice reminders and connected workflows for UK small businesses. Book a free 20-minute automation audit.',
+    'Free Business Automation Audit',
+    'AI chatbots, automated bookings, invoice reminders and connected workflows for UK businesses of every size. Book a free 20-minute automation audit.',
   )
 
   return (
@@ -304,7 +308,7 @@ function BusinessAutomationPage() {
       <section className="page-hero lp-hero">
         <div className="shell lp-hero-grid">
           <div>
-            <span className="pill">Business automation for UK small businesses</span>
+            <span className="pill">Business automation for UK companies</span>
             <h1>Stop doing admin a computer could do</h1>
             <p className="page-hero-copy">
               We set up AI chatbots, automated bookings, invoice reminders and connected workflows,
@@ -321,6 +325,7 @@ function BusinessAutomationPage() {
             </ul>
           </div>
           <div className="lp-audit-card">
+            <Photo name="consult" eager alt="Two people talking through a plan at a desk with a laptop" sizes="(max-width: 900px) 100vw, 480px" />
             <h2>In your free audit we’ll:</h2>
             <ul className="check-list">
               <li><CheckIcon />Look at how enquiries, bookings and admin work today</li>
@@ -336,7 +341,7 @@ function BusinessAutomationPage() {
       <section className="section shell" id="solutions">
         <SectionHeader
           kicker="What we automate"
-          title="Four places small businesses lose the most time"
+          title="Four places companies lose the most time"
           text="Start with the one that costs you the most time. Most automations are live within 1–2 weeks."
         />
         <div className="lp-solutions">
@@ -415,7 +420,7 @@ function BusinessAutomationPage() {
           </div>
           <div className="cta-actions">
             <a className="button button-light" href="#audit">Book my free audit <Arrow /></a>
-            <Link className="button button-ghost-light" to="/services/ai-automation">See automation pricing</Link>
+            <Link className="button button-ghost-light" to="/pricing">See automation pricing</Link>
           </div>
         </div>
       </section>

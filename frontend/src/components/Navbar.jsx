@@ -7,7 +7,8 @@ import { projects } from '../data/portfolio'
 
 // Desktop menu, after the Services dropdown.
 const links = [
-  { to: '/#how-it-works', label: 'How it works', hash: true },
+  { to: '/workflows', label: 'Workflow ideas' },
+  { to: '/security', label: 'Security' },
   ...(projects.length > 0 ? [{ to: '/work', label: 'Our work' }] : []),
   { to: '/pricing', label: 'Pricing' },
   { to: '/about', label: 'About' },
@@ -63,9 +64,9 @@ function Navbar() {
   return (
     <header className={`nav-wrap ${scrolled ? 'nav-scrolled' : ''}`}>
       <nav className="nav shell" aria-label="Main">
-        <Link className="brand" to="/" aria-label="ZotPot Technologies home">
+        <Link className="brand" to="/" aria-label="ZotPot Automations home">
           <Logo size={34} />
-          <span className="brand-text"><span>Zot<b>Pot</b></span><small>Technologies</small></span>
+          <span className="brand-text"><span>Zot<b>Pot</b></span><small>Automations</small></span>
         </Link>
 
         <div className="nav-links">
@@ -98,22 +99,20 @@ function Navbar() {
                 ))}
               </div>
               <div className="mega-footer">
-                <span>Not sure what you need? We'll recommend the right service on a free call.</span>
+                <span>Not sure where to start? We'll find your best first automation on a free call.</span>
                 <Link to="/services">View all services →</Link>
               </div>
             </div>
           </div>
-          {links.map(link => (link.hash
-            ? <Link key={link.to} to={link.to}>{link.label}</Link>
-            : (
-              <NavLink key={link.to} to={link.to} className={({ isActive }) => (isActive ? 'nav-active' : '')}>
-                {link.label}
-              </NavLink>
-            )))}
+          {links.map(link => (
+            <NavLink key={link.to} to={link.to} className={({ isActive }) => (isActive ? 'nav-active' : '')}>
+              {link.label}
+            </NavLink>
+          ))}
         </div>
 
         <div className="nav-right">
-          <Link className="button button-outline nav-cta" to="/contact">Get a quote</Link>
+          <Link className="button button-primary nav-cta" to="/business-automation#audit">Book a free audit</Link>
           <button
             type="button"
             className={`nav-toggle ${open ? 'is-open' : ''}`}
@@ -144,12 +143,9 @@ function Navbar() {
               ))}
             </div>
           ))}
-          {links.map(link => (link.hash
-            ? <Link key={link.to} to={link.to}>{link.label}</Link>
-            : <NavLink key={link.to} to={link.to}>{link.label}</NavLink>))}
-          <NavLink to="/business-automation">Free automation audit</NavLink>
+          {links.map(link => <NavLink key={link.to} to={link.to}>{link.label}</NavLink>)}
           <NavLink to="/contact">Contact</NavLink>
-          <Link className="button button-primary button-block" to="/contact">Get a quote</Link>
+          <Link className="button button-primary button-block" to="/business-automation#audit">Book a free audit</Link>
         </div>
       </div>
       {open && <button type="button" className="mobile-nav-backdrop" aria-label="Close menu" onClick={() => setOpen(false)} />}

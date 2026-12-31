@@ -24,7 +24,7 @@ function PrivacyPage() {
       <h2>Information we collect</h2>
       <p>
         We only collect what you choose to send us. When you request a quote or contact us, that is your name, email
-        address, and optionally your phone number, business name, budget range and project details.
+        address, and optionally your phone number, business name, website, company size, budget range and details of what you need.
       </p>
 
       <h2>How we use it</h2>

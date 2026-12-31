@@ -23,6 +23,12 @@ const flowIcons = {
   laptop: <><rect x="4.5" y="5" width="15" height="10.5" rx="1.5" /><path d="M2.5 19h19l-1.5-3.5H4z" /></>,
   doc: <><path d="M6.5 3.5h7l4 4V20a.5.5 0 01-.5.5H6.5A.5.5 0 016 20V4a.5.5 0 01.5-.5z" /><path d="M13.5 3.5v4h4M9 12h6M9 15.5h6" /></>,
   headset: <><path d="M4.5 14v-2a7.5 7.5 0 0115 0v2" /><rect x="3.5" y="13.5" width="4" height="6" rx="1.5" /><rect x="16.5" y="13.5" width="4" height="6" rx="1.5" /><path d="M18.5 19.5c0 1-1.5 1.5-4 1.5" /></>,
+  target: <><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><path d="M12 12h.01" /></>,
+  chart: <path d="M4 20V11M10 20V5M16 20v-6M2.5 20.5h19" />,
+  invoice: <><path d="M6 3.5h12v17l-2.4-1.5-2.4 1.5-2.4-1.5-2.4 1.5L6 19z" /><path d="M9 8h6M9 11.5h6M9 15h3" /></>,
+  box: <><path d="M12 3.5l8 4.2v8.6l-8 4.2-8-4.2V7.7z" /><path d="M4 7.7l8 4.3 8-4.3M12 12v8.5" /></>,
+  power: <path d="M12 3.5v8M7 6.5a7.5 7.5 0 1010 0" />,
+  list: <path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01" />,
   refresh: <path d="M19.5 12a7.5 7.5 0 01-13.2 4.9M4.5 12a7.5 7.5 0 0113.2-4.9M17.5 3.5v3.8h-3.8M6.5 20.5v-3.8h3.8" />,
 }
 
