@@ -6,6 +6,7 @@ export const routes = [
   '/services',
   ...categories.map(c => `/services/${c.id}`),
   '/workflows',
+  '/integrations',
   '/security',
   '/pricing',
   '/business-automation',

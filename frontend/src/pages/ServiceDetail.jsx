@@ -1,6 +1,7 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { Arrow, CategoryIcon, CheckIcon } from '../components/ServiceIcons'
 import { PackageCard, CostBreakdown, FaqList, CtaBand, SectionHeader, PricingNote, ProjectCard, SwipeHint, WorkflowCard } from '../components/Blocks'
+import { LiveFlow } from '../components/Visuals'
 import { usePageTitle } from '../components/usePageTitle'
 import { getCategory, startingPackage, lineOf, categoriesIn, movedServices } from '../data/services'
 import { projectsFor } from '../data/portfolio'
@@ -76,6 +77,19 @@ function ServiceDetailPage() {
           ))}
         </ul>
       </section>
+
+      {c.id === 'ai-agents' && (
+        <section className="section shell flow-section section-top-0">
+          <div className="home-head is-left">
+            <h2>Watch one enquiry take care of itself.</h2>
+            <p>
+              A customer writes at 21:47. The assistant answers, checks the calendar and books them in.
+              Your CRM is updated, and if they need a person, your team is told.
+            </p>
+          </div>
+          <LiveFlow />
+        </section>
+      )}
 
       {ideas.length > 0 && (
         <section className="section shell section-top-0">

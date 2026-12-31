@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { CheckIcon } from '../components/ServiceIcons'
+import EnquiryFallback from '../components/EnquiryFallback'
 import { usePageTitle } from '../components/usePageTitle'
 import { categories, getCategory } from '../data/services'
 import { site } from '../data/site'
@@ -40,6 +41,7 @@ function validate(data) {
 function ContactPage() {
   usePageTitle('Contact', `Tell us what you want to automate. Free consultation and a fixed quote within ${site.quoteTurnaround}.`)
   const [params] = useSearchParams()
+  const { state } = useLocation() // { task } when sent here by the task box
 
   const empty = {
     name: '',
@@ -53,9 +55,10 @@ function ContactPage() {
     message: '',
     website: '', // honeypot: real visitors never see or fill this
   }
-  const [formData, setFormData] = useState(empty)
+  const [formData, setFormData] = useState({ ...empty, message: state?.task ?? '' })
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle') // idle | sending | sent | handoff | error
+  const [unsent, setUnsent] = useState(null) // the enquiry, if saving it failed
   const [copied, setCopied] = useState(false)
 
   const handleChange = (e) => {
@@ -108,14 +111,16 @@ function ContactPage() {
     }
 
     setStatus('sending')
+    const { website: _honeypot, size, ...payload } = formData
+    // Stored inside the message, so the database table needs no new column.
+    if (size) payload.message = `Company size: ${companySizes[size]}\n\n${payload.message}`
+    const enquiry = { ...payload, name: payload.name.trim(), email: payload.email.trim(), service: serviceName }
     try {
-      const { website: _honeypot, size, ...payload } = formData
-      // Stored inside the message, so the database table needs no new column.
-      if (size) payload.message = `Company size: ${companySizes[size]}\n\n${payload.message}`
-      await sendEnquiry({ ...payload, name: payload.name.trim(), email: payload.email.trim(), service: serviceName })
+      await sendEnquiry(enquiry)
       setStatus('sent')
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch {
+      setUnsent(enquiry)
       setStatus('error')
     }
   }
@@ -284,12 +289,7 @@ function ContactPage() {
             <button type="submit" className="button button-primary button-lg button-block" disabled={status === 'sending'}>
               {status === 'sending' ? 'Sending…' : 'Send my request'}
             </button>
-            {status === 'error' && (
-              <p className="form-status is-error" role="alert">
-                Sorry, something went wrong sending your request. Please try again or email us at{' '}
-                <a href={`mailto:${site.email}`}>{site.email}</a>.
-              </p>
-            )}
+            {status === 'error' && <EnquiryFallback enquiry={unsent} />}
             <p className="form-privacy">
               We only use your details to reply to your enquiry. See our <Link to="/privacy">privacy policy</Link>.
             </p>

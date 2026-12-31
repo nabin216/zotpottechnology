@@ -33,7 +33,7 @@ export async function sendEnquiry(enquiry) {
         package: enquiry.package || null,
         budget: enquiry.budget || null,
         message: enquiry.message,
-        page: window.location.pathname + window.location.search,
+        page: (window.location.pathname + window.location.search).slice(0, 300),
       }),
     })
     if (!res.ok) throw new Error(`Supabase insert failed: ${res.status} ${await res.text()}`)

@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Arrow, CheckIcon } from '../components/ServiceIcons'
-import { CompanyPlans, FaqList, ProjectCard, WorkflowCard } from '../components/Blocks'
+import { CompanyPlans, FaqList, ProjectCard } from '../components/Blocks'
 import Logo from '../components/Logo'
+import { ControlViews, StartingPoints, TaskBox, TeamWorkflows, ToolWall } from '../components/Showcase'
 import Photo from '../components/Photo'
+import EnquiryFallback from '../components/EnquiryFallback'
 import { usePageTitle } from '../components/usePageTitle'
-import { FlowIcon, LiveFlow } from '../components/Visuals'
-import { FoldPlate, LightStream, TiltGlass } from '../components/Motion'
+import { FlowIcon } from '../components/Visuals'
+import { FoldPlate, LightStream } from '../components/Motion'
 import { getCategory } from '../data/services'
 import { projects } from '../data/portfolio'
 import { workflows } from '../data/workflows'
@@ -34,22 +36,6 @@ const guardrails = [
   { icon: 'users', title: 'A person for big decisions', text: 'Payments, refunds and deletions wait for someone to approve.' },
   { icon: 'list', title: 'A record of every action', text: 'See what each agent did, when and why.' },
   { icon: 'power', title: 'An off switch', text: 'Pause any agent straight away. Your work carries on by hand.' },
-]
-
-// An illustrative day, to show what the automations do. Not client data.
-const tuesdayStats = [
-  { value: '14', label: 'Enquiries answered' },
-  { value: '9', label: 'Bookings made' },
-  { value: '11', label: 'Reminders sent' },
-  { value: '2', label: 'Passed to a person' },
-]
-const tuesdayLog = [
-  { time: '07:52', text: 'WhatsApp enquiry answered in seconds', tag: 'AI assistant' },
-  { time: '09:10', text: 'Booking confirmed, calendar and CRM updated', tag: 'Booking' },
-  { time: '11:34', text: 'Payment reminder sent for an overdue invoice', tag: 'Invoices' },
-  { time: '13:05', text: 'Complex quote request passed to you', tag: 'Human handoff', warn: true },
-  { time: '16:20', text: 'Tomorrow’s appointment reminders sent', tag: 'Reminders' },
-  { time: '21:47', text: 'After-hours enquiry booked for Thursday', tag: 'AI assistant' },
 ]
 
 const homeFaqs = [
@@ -141,6 +127,7 @@ function AuditForm() {
   const [data, setData] = useState({ name: '', email: '', url: '', improve: '', company_site: '' })
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
+  const [unsent, setUnsent] = useState(null) // the enquiry, if saving it failed
 
   const change = (e) => {
     const { name, value } = e.target
@@ -163,23 +150,25 @@ function AuditForm() {
       return
     }
     setStatus('sending')
+    const enquiry = {
+      name: data.name.trim(),
+      email: data.email.trim(),
+      phone: '',
+      company: data.url.trim(),
+      service: 'Workflow Automation',
+      package: 'Free automation audit',
+      budget: '',
+      message: [
+        'Free automation audit request (home page).',
+        data.improve.trim() ? `Wants to improve: ${data.improve.trim()}` : 'Did not say what they want to improve.',
+      ].join('\n'),
+    }
     try {
-      await sendEnquiry({
-        name: data.name.trim(),
-        email: data.email.trim(),
-        phone: '',
-        company: data.url.trim(),
-        service: 'Workflow Automation',
-        package: 'Free automation audit',
-        budget: '',
-        message: [
-          'Free automation audit request (home page).',
-          data.improve.trim() ? `Wants to improve: ${data.improve.trim()}` : 'Did not say what they want to improve.',
-        ].join('\n'),
-      })
+      await sendEnquiry(enquiry)
       trackAuditConversion()
       setStatus('sent')
     } catch {
+      setUnsent(enquiry)
       setStatus('error')
     }
   }
@@ -233,11 +222,7 @@ function AuditForm() {
       <button type="submit" className="button button-primary button-lg button-block" disabled={status === 'sending'}>
         {status === 'sending' ? 'Sending…' : <>Request my free audit <Arrow /></>}
       </button>
-      {status === 'error' && (
-        <p className="form-status is-error" role="alert">
-          Sorry, that didn’t send. Please try again or email <a href={`mailto:${site.email}`}>{site.email}</a>.
-        </p>
-      )}
+      {status === 'error' && <EnquiryFallback enquiry={unsent} />}
       <p className="form-privacy">Free and no obligation. <Link to="/privacy">Privacy policy</Link></p>
     </form>
   )
@@ -274,10 +259,7 @@ function HomePage() {
               We build AI workflows and agents that answer customers, follow up leads, chase invoices
               and move data between your tools. Your team gets its time back and stays in charge.
             </p>
-            <div className="hero-actions" data-reveal style={{ '--d': '240ms' }}>
-              <Link className="button button-primary button-lg" to="/business-automation">Book a free audit <Arrow /></Link>
-              <Link className="hero-link" to="/workflows">See workflow ideas <Arrow /></Link>
-            </div>
+            <div data-reveal style={{ '--d': '240ms' }}><TaskBox /></div>
             <ul className="hero-trust" data-reveal style={{ '--d': '320ms' }}>
               <li><CheckIcon />Clear prices</li>
               <li><CheckIcon />You own every workflow</li>
@@ -318,39 +300,37 @@ function HomePage() {
         <CompanyPlans />
       </section>
 
-      {/* ─── ONE WORKFLOW, RUNNING ─── */}
-      <section className="section shell flow-section">
-        <div className="home-head is-left" data-reveal>
-          <h2>Watch one enquiry take care of itself.</h2>
-          <p>
-            A customer writes at 21:47. The assistant answers, checks the calendar and books them in.
-            Your CRM is updated, and if they need a person, your team is told.
-          </p>
-          <p>No new software for your customers to learn, and nothing for you to copy across in the morning.</p>
-          <Link className="hero-link" to="/services/ai-agents">How AI agents work <Arrow /></Link>
-        </div>
-        <div className="hero-stage" data-reveal style={{ '--d': '120ms' }}>
-          <span className="hero-glow" aria-hidden="true" />
-          <TiltGlass>
-            <LiveFlow />
-          </TiltGlass>
-        </div>
-      </section>
-
-      {/* ─── WORKFLOW IDEAS ─── */}
+      {/* ─── WORKFLOWS BY TEAM ─── */}
       <section className="section shell" id="ideas">
         <div className="home-head" data-reveal>
-          <h2>Pick a job you would like to stop doing.</h2>
-          <p>Six workflows companies often start with. Each one keeps a person in control where it matters.</p>
+          <h2>Every team has a job it would love to hand over.</h2>
+          <p>Choose a team to see an example. The amber step is where a person takes over.</p>
         </div>
-        <div className="recipe-grid">
-          {workflows.filter(w => w.home).map((w, i) => (
-            <div key={w.id} data-reveal style={{ '--d': `${(i % 3) * 80}ms` }}><WorkflowCard workflow={w} /></div>
-          ))}
-        </div>
+        <div data-reveal><TeamWorkflows /></div>
         <p className="meter-more" data-reveal>
           <Link className="hero-link" to="/workflows">See all {workflows.length} workflow ideas <Arrow /></Link>
         </p>
+      </section>
+
+      {/* ─── TOOLS ─── */}
+      <section className="section shell" id="tools">
+        <div className="home-head" data-reveal>
+          <h2>Works with what you already use.</h2>
+          <p>We connect your email, accounts, CRM, calendar and AI tools, so nobody has to copy between them.</p>
+        </div>
+        <div data-reveal><ToolWall /></div>
+        <p className="meter-more" data-reveal>
+          <Link className="hero-link" to="/integrations">Find your tools <Arrow /></Link>
+        </p>
+      </section>
+
+      {/* ─── STAYING IN CONTROL ─── */}
+      <section className="section shell" id="control">
+        <div className="home-head is-left" data-reveal>
+          <h2>Automatic, but never a mystery.</h2>
+          <p>You can see what happened, decide what matters and trust that problems will not stay hidden.</p>
+        </div>
+        <div data-reveal><ControlViews /></div>
       </section>
 
       {/* ─── SECURITY PLATE: opens out of the logo, folds back as you scroll on ─── */}
@@ -375,36 +355,12 @@ function HomePage() {
         </FoldPlate>
       </section>
 
-      {/* ─── A TUESDAY ─── */}
-      <section className="section shell tuesday">
-        <div className="home-head is-left" data-reveal>
-          <h2>A Tuesday, handled.</h2>
-          <p>
-            This is the kind of day your automations can take off your hands: enquiries answered, bookings made
-            and reminders sent, with a person brought in only when one is needed.
-          </p>
-          <Link className="hero-link" to="/business-automation">Find your first automation <Arrow /></Link>
+      {/* ─── STARTING POINTS ─── */}
+      <section className="section shell section-top-0">
+        <div className="home-head" data-reveal>
+          <h2>Where are you today?</h2>
         </div>
-        <div className="dash" data-reveal style={{ '--d': '120ms' }}>
-          <div className="dash-bar">
-            <strong>Tuesday</strong>
-            <span>Example day · illustrative, not client data</span>
-          </div>
-          <dl className="dash-stats">
-            {tuesdayStats.map(s => (
-              <div key={s.label}><dd>{s.value}</dd><dt>{s.label}</dt></div>
-            ))}
-          </dl>
-          <ol className="dash-log">
-            {tuesdayLog.map((l, i) => (
-              <li key={l.time} className={l.warn ? 'is-warn' : ''} data-reveal style={{ '--d': `${200 + i * 70}ms` }}>
-                <time>{l.time}</time>
-                <span>{l.text}</span>
-                <em>{l.tag}</em>
-              </li>
-            ))}
-          </ol>
-        </div>
+        <div data-reveal><StartingPoints /></div>
       </section>
 
       {/* ─── PORTFOLIO (only once real projects exist) ─── */}

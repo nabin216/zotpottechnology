@@ -95,6 +95,7 @@ function Footer() {
           <Link to="/about">About us</Link>
           {projects.length > 0 && <Link to="/work">Our work</Link>}
           <Link to="/workflows">Workflow ideas</Link>
+          <Link to="/integrations">Integrations</Link>
           <Link to="/security">Security</Link>
           <Link to="/pricing">Pricing</Link>
           <Link to="/business-automation">Free automation audit</Link>

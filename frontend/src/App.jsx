@@ -13,6 +13,7 @@ import ContactPage from './pages/Contact'
 import PrivacyPage from './pages/Privacy'
 import TermsPage from './pages/Terms'
 import WorkflowsPage from './pages/Workflows'
+import IntegrationsPage from './pages/Integrations'
 import SecurityPage from './pages/Security'
 import WorkPage from './pages/Work'
 import NotFoundPage from './pages/NotFound'
@@ -77,6 +78,7 @@ export function AppShell() {
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/business-automation" element={<BusinessAutomationPage />} />
           <Route path="/workflows" element={<WorkflowsPage />} />
+          <Route path="/integrations" element={<IntegrationsPage />} />
           <Route path="/security" element={<SecurityPage />} />
           <Route path="/work" element={<WorkPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />

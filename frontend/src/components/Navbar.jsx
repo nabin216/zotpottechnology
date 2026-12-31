@@ -8,10 +8,10 @@ import { projects } from '../data/portfolio'
 // Desktop menu, after the Services dropdown.
 const links = [
   { to: '/workflows', label: 'Workflow ideas' },
+  { to: '/integrations', label: 'Integrations' },
   { to: '/security', label: 'Security' },
   ...(projects.length > 0 ? [{ to: '/work', label: 'Our work' }] : []),
   { to: '/pricing', label: 'Pricing' },
-  { to: '/about', label: 'About' },
 ]
 
 function Navbar() {
@@ -144,6 +144,7 @@ function Navbar() {
             </div>
           ))}
           {links.map(link => <NavLink key={link.to} to={link.to}>{link.label}</NavLink>)}
+          <NavLink to="/about">About</NavLink>
           <NavLink to="/contact">Contact</NavLink>
           <Link className="button button-primary button-block" to="/business-automation#audit">Book a free audit</Link>
         </div>

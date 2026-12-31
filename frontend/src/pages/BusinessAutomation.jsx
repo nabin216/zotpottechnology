@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Arrow, CategoryIcon, CheckIcon } from '../components/ServiceIcons'
 import { FaqList, SectionHeader } from '../components/Blocks'
 import Photo from '../components/Photo'
+import EnquiryFallback from '../components/EnquiryFallback'
 import { usePageTitle } from '../components/usePageTitle'
 import { currentCurrency, formatPrice } from '../data/currency'
 import { site } from '../data/site'
@@ -120,6 +121,7 @@ function AuditForm() {
   const [picked, setPicked] = useState([])
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
+  const [unsent, setUnsent] = useState(null) // the enquiry, if saving it failed
 
   const change = (e) => {
     const { name, value } = e.target
@@ -145,24 +147,26 @@ function AuditForm() {
     }
 
     setStatus('sending')
+    const enquiry = {
+      name: data.name.trim(),
+      email: data.email.trim(),
+      phone: data.phone,
+      company: data.company,
+      service: 'Workflow Automation',
+      package: 'Free automation audit',
+      budget: '',
+      message: [
+        'Free automation audit request.',
+        `Wants to automate: ${picked.length ? picked.join(', ') : 'not specified'}.`,
+        data.notes.trim() && `Notes: ${data.notes.trim()}`,
+      ].filter(Boolean).join('\n'),
+    }
     try {
-      await sendEnquiry({
-        name: data.name.trim(),
-        email: data.email.trim(),
-        phone: data.phone,
-        company: data.company,
-        service: 'Workflow Automation',
-        package: 'Free automation audit',
-        budget: '',
-        message: [
-          'Free automation audit request.',
-          `Wants to automate: ${picked.length ? picked.join(', ') : 'not specified'}.`,
-          data.notes.trim() && `Notes: ${data.notes.trim()}`,
-        ].filter(Boolean).join('\n'),
-      })
+      await sendEnquiry(enquiry)
       trackAuditConversion()
       setStatus('sent')
     } catch {
+      setUnsent(enquiry)
       setStatus('error')
     }
   }
@@ -248,11 +252,7 @@ function AuditForm() {
       <button type="submit" className="button button-primary button-lg button-block" disabled={status === 'sending'}>
         {status === 'sending' ? 'Booking…' : 'Book my free audit'}
       </button>
-      {status === 'error' && (
-        <p className="form-status is-error" role="alert">
-          Sorry, that didn’t send. Please try again or email <a href={`mailto:${site.email}`}>{site.email}</a>.
-        </p>
-      )}
+      {status === 'error' && <EnquiryFallback enquiry={unsent} />}
       <p className="form-privacy">Free and no obligation. We only use your details to arrange your audit. <Link to="/privacy">Privacy policy</Link></p>
     </form>
   )
